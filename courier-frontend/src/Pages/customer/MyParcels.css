@@ -1,0 +1,148 @@
+/* MyParcels.css */
+
+/* ===== COLOR SYSTEM ===== */
+:root {
+  --primary: #0f2a44;
+  --secondary: #1f4e79;
+  --accent: #f4a100;
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --text-light: #ffffff;
+}
+
+/* ===== PAGE BACKGROUND ===== */
+.parcels-container {
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  background:
+    radial-gradient(circle at top left, #1f4e79, transparent 60%),
+    radial-gradient(circle at bottom right, #0f2a44, transparent 60%),
+    linear-gradient(135deg, #0b1d2d, #102a43);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== HEADER ===== */
+.parcels-header {
+  color: var(--text-light);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+/* ===== TABLE WRAPPER (GLASS) ===== */
+.parcels-table {
+  width: 100%;
+  max-width: 900px;
+  border-collapse: collapse;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  color: var(--text-light);
+}
+
+/* ===== TABLE HEADER ===== */
+.parcels-table thead {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.parcels-table th {
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* ===== TABLE BODY ===== */
+.parcels-table td {
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.parcels-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== STATUS BADGES ===== */
+.status-badge-table {
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* In Transit */
+.status-transit {
+  background: rgba(244, 161, 0, 0.2);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* Delivered */
+.status-delivered {
+  background: rgba(0, 200, 120, 0.2);
+  color: #00c878;
+  border: 1px solid #00c878;
+}
+
+/* Pending */
+.status-pending {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .parcels-table {
+    font-size: 0.85rem;
+  }
+
+  .parcels-header {
+    font-size: 1.9rem;
+    text-align: center;
+  }
+}
+
+/* ===== MOBILE STACK VIEW ===== */
+@media (max-width: 520px) {
+  .parcels-table thead {
+    display: none;
+  }
+
+  .parcels-table,
+  .parcels-table tbody,
+  .parcels-table tr,
+  .parcels-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .parcels-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.8rem;
+  }
+
+  .parcels-table td {
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+  }
+
+  .parcels-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    opacity: 0.8;
+  }
+}
